@@ -45,7 +45,7 @@ python test_dwm_rates.py    испытания FNR / FPR
 
 Наборы данных для испытаний читаются из папки `data` внутри проекта (переменная
 `data_folder` в начале `test_dwm.py` и `test_dwm_rates.py`): `data\cover_samples`,
-`data\watermarks`, `data\attacked_screencam`. Папки не изменяются.
+`data\watermarks`, `data\attacked_screencam`. Папки не изменяются. Содержимое data: https://disk.360.yandex.ru/d/TwSl-FCam9snrA.
 
 ## Использование как библиотеки
 
