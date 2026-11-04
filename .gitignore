@@ -1,0 +1,27 @@
+# Кэш Python
+__pycache__/
+*.py[cod]
+
+# Виртуальные окружения
+venv/
+.venv/
+
+# Настройки IDE
+.idea/
+.vscode/
+
+# Наборы данных для испытаний
+data/
+
+# Результаты запуска main.py и испытаний
+extracted_message.mat
+watermarked_container.png
+watermarked_container.jpg
+test_results.csv
+test_FNR_results.csv
+test_FPR_results.csv
+
+# Сборка пакета
+build/
+dist/
+*.egg-info/
