@@ -13,12 +13,13 @@ import dwm
 from dwm.files import IMAGE_EXTS, check_message, check_output_path
 
 # Входные данные
-embedding = True   # производить ли встраивание?
+embedding = False   # производить ли встраивание?
 
 # Для встраивания необходимо задать следующие параметры:
 message_file = 'message_.mat'                   # файл ЦВЗ: переменная message (2x256)
-cover_file = 'sample.png'                       # изображение-контейнер, RGB 512x512, 8 бит на канал
-watermarked_container = 'watermarked_container.png'  # путь для изображения с ЦВЗ (.png или .jpg)
+message_correct_file = 'message_correct.mat'    # файл эталонного ЦВЗ: переменная message (2x256); если embedding = False, используется для сравнения с извлеченным ЦВЗ. Если нет, используется message_file
+cover_file = 'sample.jpg'                       # изображение-контейнер, RGB 512x512, 8 бит на канал
+watermarked_container = 'watermarked_container.jpg'  # путь для изображения с ЦВЗ (.png или .jpg)
 
 extraction = True  # производить ли извлечение?
 
@@ -46,6 +47,9 @@ def main():
     cover_image = None
     if embedding or os.path.isfile(message_file):
         message = dwm.load_message(message_file)
+        check_message(message, p.L, (p.IMG_SIZE // p.SIZE) ** 2, p.SIZE)
+    if not embedding and extraction and os.path.isfile(message_correct_file):
+        message = dwm.load_message(message_correct_file)
         check_message(message, p.L, (p.IMG_SIZE // p.SIZE) ** 2, p.SIZE)
     if embedding or os.path.isfile(cover_file):
         cover_image = dwm.read_image(cover_file, 'изображение-контейнер', p.IMG_SIZE)
