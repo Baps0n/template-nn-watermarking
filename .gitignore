@@ -25,3 +25,6 @@ test_FPR_results.csv
 build/
 dist/
 *.egg-info/
+
+# Скриншоты
+screenshot_tool/screenshots/*

@@ -4,3 +4,7 @@ scipy>=1.9
 pillow>=9.2
 scikit-image>=0.19
 torch>=2.0
+
+# Для инструмента скриншотов
+mss==10.2.0
+pynput==1.8.2

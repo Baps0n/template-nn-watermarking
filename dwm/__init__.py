@@ -17,5 +17,7 @@ from .extract import extract, ber
 from .metrics import psnr, ssim
 from .files import (read_image, write_image, load_message, save_extracted,
                     bits_to_message, message_to_bits)
+from .arbitrary import (pad_image,crop_image,text_to_payload,
+                        embed_arbitrary,extract_arbitrary)
 
 __version__ = '1.1'
